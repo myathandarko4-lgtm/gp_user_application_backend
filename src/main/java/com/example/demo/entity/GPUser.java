@@ -1,11 +1,13 @@
 package com.example.demo.entity;
 
 import javax.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "gp_user")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class GPUser {
 
     @Id
@@ -18,38 +20,45 @@ public class GPUser {
     @Column(name = "client_ip", nullable = false, length = 45)
     private String clientIp;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "position_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Position position;
 
     @Column(name = "staff_id", nullable = false, unique = true, length = 50)
     private String staffId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "department_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Department department;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "application_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Application application;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "environment_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private Environment environment;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "duration_type_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private DurationType durationType;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_type_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private UserType userType;
 
     @Column(name = "email", nullable = false, length = 150)
     private String email;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "active_status_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private ActiveStatus activeStatus;
 
     @Column(name = "start_date", nullable = false)
@@ -70,150 +79,59 @@ public class GPUser {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public GPUser() {
-    }
+    public GPUser() {}
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public String getName() {
-        return name;
-    }
+    public String getClientIp() { return clientIp; }
+    public void setClientIp(String clientIp) { this.clientIp = clientIp; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    public Position getPosition() { return position; }
+    public void setPosition(Position position) { this.position = position; }
 
-    public String getClientIp() {
-        return clientIp;
-    }
+    public String getStaffId() { return staffId; }
+    public void setStaffId(String staffId) { this.staffId = staffId; }
 
-    public void setClientIp(String clientIp) {
-        this.clientIp = clientIp;
-    }
+    public Department getDepartment() { return department; }
+    public void setDepartment(Department department) { this.department = department; }
 
-    public Position getPosition() {
-        return position;
-    }
+    public Application getApplication() { return application; }
+    public void setApplication(Application application) { this.application = application; }
 
-    public void setPosition(Position position) {
-        this.position = position;
-    }
+    public Environment getEnvironment() { return environment; }
+    public void setEnvironment(Environment environment) { this.environment = environment; }
 
-    public String getStaffId() {
-        return staffId;
-    }
+    public DurationType getDurationType() { return durationType; }
+    public void setDurationType(DurationType durationType) { this.durationType = durationType; }
 
-    public void setStaffId(String staffId) {
-        this.staffId = staffId;
-    }
+    public UserType getUserType() { return userType; }
+    public void setUserType(UserType userType) { this.userType = userType; }
 
-    public Department getDepartment() {
-        return department;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setDepartment(Department department) {
-        this.department = department;
-    }
+    public ActiveStatus getActiveStatus() { return activeStatus; }
+    public void setActiveStatus(ActiveStatus activeStatus) { this.activeStatus = activeStatus; }
 
-    public Application getApplication() {
-        return application;
-    }
+    public LocalDate getStartDate() { return startDate; }
+    public void setStartDate(LocalDate startDate) { this.startDate = startDate; }
 
-    public void setApplication(Application application) {
-        this.application = application;
-    }
+    public LocalDate getEndDate() { return endDate; }
+    public void setEndDate(LocalDate endDate) { this.endDate = endDate; }
 
-    public Environment getEnvironment() {
-        return environment;
-    }
+    public String getDeptHeadApprove() { return deptHeadApprove; }
+    public void setDeptHeadApprove(String deptHeadApprove) { this.deptHeadApprove = deptHeadApprove; }
 
-    public void setEnvironment(Environment environment) {
-        this.environment = environment;
-    }
+    public String getItHeadApprove() { return itHeadApprove; }
+    public void setItHeadApprove(String itHeadApprove) { this.itHeadApprove = itHeadApprove; }
 
-    public DurationType getDurationType() {
-        return durationType;
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
-    public void setDurationType(DurationType durationType) {
-        this.durationType = durationType;
-    }
-
-    public UserType getUserType() {
-        return userType;
-    }
-
-    public void setUserType(UserType userType) {
-        this.userType = userType;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public ActiveStatus getActiveStatus() {
-        return activeStatus;
-    }
-
-    public void setActiveStatus(ActiveStatus activeStatus) {
-        this.activeStatus = activeStatus;
-    }
-
-    public LocalDate getStartDate() {
-        return startDate;
-    }
-
-    public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
-    }
-
-    public LocalDate getEndDate() {
-        return endDate;
-    }
-
-    public void setEndDate(LocalDate endDate) {
-        this.endDate = endDate;
-    }
-
-    public String getDeptHeadApprove() {
-        return deptHeadApprove;
-    }
-
-    public void setDeptHeadApprove(String deptHeadApprove) {
-        this.deptHeadApprove = deptHeadApprove;
-    }
-
-    public String getItHeadApprove() {
-        return itHeadApprove;
-    }
-
-    public void setItHeadApprove(String itHeadApprove) {
-        this.itHeadApprove = itHeadApprove;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 }
